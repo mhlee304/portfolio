@@ -1,0 +1,429 @@
+/* ── Dew Project Page ── */
+
+.page {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ─── Two-column layout ─── */
+.layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 64px;
+  padding-top: calc(var(--nav-h) + 48px);
+  padding-bottom: 96px;
+  align-items: start;
+}
+
+
+/* ─── Left sidebar ─── */
+.sidebar {
+  position: sticky;
+  top: calc(var(--nav-h) + 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-4);
+  letter-spacing: 0.01em;
+  transition: color 0.15s;
+}
+
+.back:hover {
+  color: var(--accent);
+}
+
+.tocWrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.tocHeading {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  margin-bottom: 14px;
+}
+
+.tocNav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tocItem {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 7px 12px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  cursor: none;
+  transition: color 0.15s, background 0.15s;
+  font-family: var(--font-display);
+}
+
+.tocItem:hover {
+  color: var(--ink);
+  background: var(--bg-warm);
+}
+
+.tocActive {
+  color: var(--accent) !important;
+  background: var(--accent-light) !important;
+  font-weight: 600;
+}
+
+/* ─── Right main column ─── */
+.main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding-top: calc(var(--nav-h) + 32px);
+  padding-bottom: 48px;
+}
+
+/* ─── Project header block ─── */
+.projectHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-bottom: 48px;
+  /* margin-top:250px; */
+  /* top: calc(var(--nav-h) + 1000px); */
+  border-bottom: 1px solid var(--border);
+}
+
+/* ─── Cover image ─── */
+.coverImage {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  margin-bottom: 24px;
+}
+
+/* ─── Project title (full-width heading below image) ─── */
+.projectTitle {
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 28px;
+}
+
+/* ─── Meta info row ─── */
+.metaRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 28px;
+  flex: 1;
+  min-width: 120px;
+}
+
+.metaItem:first-child {
+  padding-left: 0;
+}
+
+.metaDivider {
+  width: 1px;
+  align-self: stretch;
+  background: var(--border);
+}
+
+.metaLabel {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-5);
+}
+
+.metaValue {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+/* ─── Case study content ─── */
+.content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Sections ─── */
+.section {
+  padding-bottom: 64px;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 56px;
+}
+
+.section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  line-height: 1.2;
+}
+
+.subhead {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 28px;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.para {
+  font-size: 0.96rem;
+  color: var(--ink-3);
+  line-height: 1.85;
+  margin-bottom: 16px;
+}
+
+.para:last-child {
+  margin-bottom: 0;
+}
+
+.para strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ─── Callout quote ─── */
+.callout {
+  margin: 28px 0;
+  padding: 20px 24px;
+  background: var(--accent-light);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+}
+
+.calloutText {
+  font-size: 1rem;
+  color: var(--ink-2);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.calloutAttr {
+  font-size: 0.78rem;
+  color: var(--ink-4);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* ─── Feature grid ─── */
+.featureGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+.featureCard {
+  padding: 20px 22px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.featureCard:hover {
+  border-color: var(--blue-mid);
+  box-shadow: 0 4px 20px rgba(59, 110, 255, 0.07);
+}
+
+.featureName {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.featureDesc {
+  font-size: 0.85rem;
+  color: var(--ink-3);
+  line-height: 1.72;
+}
+
+/* ─── Metrics row ─── */
+.metricsRow {
+  display: flex;
+  gap: 0;
+  margin: 8px 0 32px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.metric {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 24px 16px;
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+
+.metric:last-child {
+  border-right: none;
+}
+
+.metricValue {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.metricLabel {
+  font-size: 0.78rem;
+  color: var(--ink-4);
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ─── Mobile back link (hidden on desktop) ─── */
+.mobileBack {
+  display: none;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-top: calc(var(--nav-h) + 28px);
+    padding-bottom: 64px;
+  }
+
+  /* Hide sidebar (TOC) entirely on mobile */
+  .sidebar {
+    display: none;
+  }
+
+  /* Reset right column padding — no sidebar offset needed */
+  .main {
+    padding-top: 0;
+    gap: 40px;
+  }
+
+  /* Show the inline back link */
+  .mobileBack {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink-4);
+    letter-spacing: 0.01em;
+    transition: color 0.15s;
+    margin-bottom: 4px;
+  }
+
+  .mobileBack:hover {
+    color: var(--accent);
+  }
+
+  .metaRow {
+    flex-wrap: wrap;
+    gap: 20px 0;
+  }
+
+  .metaItem {
+    flex: 0 0 calc(50% - 1px);
+    min-width: 0;
+    padding: 0 20px;
+  }
+
+  .metaItem:first-child {
+    padding-left: 0;
+  }
+
+  .metaItem:nth-child(odd of .metaItem) {
+    padding-left: 0;
+  }
+
+  .metaDivider {
+    display: none;
+  }
+
+  .featureGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .metricsRow {
+    flex-direction: column;
+  }
+
+  .metric {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 16px;
+  }
+
+  .metric:last-child {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .layout {
+    padding-top: calc(var(--nav-h) + 20px);
+  }
+
+  .projectTitle {
+    font-size: 1.4rem;
+  }
+
+  .metaItem {
+    flex: 0 0 100%;
+    padding: 0;
+  }
+}

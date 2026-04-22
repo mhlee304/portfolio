@@ -1,0 +1,129 @@
+.app {
+  min-height: 100vh;
+}
+
+/* ─── Sections ─── */
+.section {
+  padding: 96px 0 100px;
+  background: var(--bg);
+}
+
+.sectionInner {}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 56px;
+}
+
+.sectionLabel {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-4);
+}
+
+.sectionSub {
+  font-size: 0.95rem;
+  color: var(--ink-4);
+  font-weight: 400;
+  max-width: 360px;
+  line-height: 1.6;
+}
+
+/* ─── Professional Work heading ─── */
+.workHeading {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 1.8rem);
+  font-weight: 400;
+  color: #000;
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+/* ─── Project Grid — 2 columns ─── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* ─── Sub-groups within a section ─── */
+.subGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.subGroupHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.subTag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--accent-light);
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.subDesc {
+  font-size: 0.9rem;
+  color: var(--ink-4);
+  font-weight: 400;
+}
+
+.subDivider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border) 20%, var(--border) 80%, transparent);
+  margin: 16px 0;
+}
+
+/* ─── Section Divider (kept for potential reuse) ─── */
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border) 20%, var(--border) 80%, transparent);
+  margin: 0 var(--page-px);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .section {
+    padding: 72px 0 80px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sectionHeader {
+    margin-bottom: 40px;
+  }
+}

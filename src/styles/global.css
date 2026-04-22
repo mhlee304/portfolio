@@ -1,0 +1,159 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* === Core Palette (Stripe-inspired) === */
+  --white: #ffffff;
+  --bg: #f6f9fc;
+  --bg-warm: #eef2f7;
+  --surface: #ffffff;
+  --border: #e3e8ef;
+  --border-light: #eef2f7;
+
+  --ink: #0a2540;
+  --ink-2: #253858;
+  --ink-3: #425466;
+  --ink-4: #697386;
+  --ink-5: #8898aa;
+
+  /* === Accent — Electric Blue / Orange === */
+  --accent:  rgb(0, 51, 255);
+  --accent-hover: #0052d4;
+  --accent-light: rgba(26, 110, 255, 0.08);
+  --accent-glow: rgba(26, 110, 255, 0.22);
+
+  /* === Project accent colors === */
+  --blue: #3b6eff;
+  --blue-light: #eef2ff;
+  --blue-mid: #c7d4fd;
+
+  --amber: #c4750a;
+  --amber-light: #fef3e2;
+  --amber-mid: #f5d49a;
+
+  --rose: #c4405a;
+  --rose-light: #fef0f3;
+  --rose-mid: #f5b8c4;
+
+  --orange: #ff6b00;
+  --orange-light: #fff4ee;
+  --orange-mid: #ffb380;
+
+  --teal: #1a8a7a;
+  --teal-light: #e8f7f5;
+  --teal-mid: #9fd6cf;
+
+  /* === Typography === */
+  --font-display: 'Inter', sans-serif;
+  --font-serif: 'Lora', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* === Layout === */
+  --nav-h: 64px;
+  --page-px: 56px;
+  --max-w: 1160px;
+
+  /* === Easing === */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.0, 0.0, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-display);
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* Hide native cursor — replaced by custom cursor component */
+  cursor: none;
+}
+
+/* Restore cursor on touch/mobile (no custom cursor needed) */
+@media (hover: none) {
+  body { cursor: auto; }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: none;
+}
+
+button {
+  cursor: none;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* === Text Selection === */
+::selection {
+  background: rgba(26, 110, 255, 0.16);
+  color: var(--accent);
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+/* === Layout Utility === */
+.page-container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--page-px);
+}
+
+/* === Scroll Reveal Animations === */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.72s var(--ease), transform 0.72s var(--ease);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+.reveal-delay-5 { transition-delay: 0.40s; }
+
+/* === Accent Hover Utility === */
+.accent-hover {
+  transition: color 0.2s ease;
+}
+.accent-hover:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-px: 24px;
+    --nav-h: 56px;
+  }
+}

@@ -1,0 +1,240 @@
+.page {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ─── Bio section — hero gradient mesh ─── */
+.bioSection {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--nav-h);
+  overflow: hidden;
+  background: var(--white);
+}
+
+/* Gradient mesh — same orb colors as hero */
+.mesh {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --ox0: 78%; --oy0: 15%;
+  --ox1: 12%; --oy1: 80%;
+  --ox2: 90%; --oy2: 65%;
+  --ox3: 35%; --oy3: 35%;
+  background:
+    radial-gradient(700px circle at var(--ox0) var(--oy0), rgba(99, 216, 255, 0.90),  transparent 65%),
+    radial-gradient(560px circle at var(--ox1) var(--oy1), rgba(0, 174, 255, 0.55),   transparent 65%),
+    radial-gradient(520px circle at var(--ox2) var(--oy2), rgba(136, 255, 85, 0.80),  transparent 65%),
+    radial-gradient(440px circle at var(--ox3) var(--oy3), rgba(222, 255, 73, 0.90),  transparent 65%);
+  transition: none;
+}
+
+.dotGrid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(10, 37, 64, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+}
+
+.grain {
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  animation: grainDrift 8s steps(1) infinite;
+}
+
+@keyframes grainDrift {
+  0%   { transform: translate(0,0); }
+  10%  { transform: translate(-2%,-3%); }
+  20%  { transform: translate(3%,1%); }
+  30%  { transform: translate(-1%,4%); }
+  40%  { transform: translate(2%,-2%); }
+  50%  { transform: translate(-3%,2%); }
+  60%  { transform: translate(1%,-4%); }
+  70%  { transform: translate(-2%,3%); }
+  80%  { transform: translate(3%,-1%); }
+  90%  { transform: translate(-1%,-3%); }
+  100% { transform: translate(0,0); }
+}
+
+.shield {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 80% 90% at 50% 50%,
+    rgba(255,255,255,0.68) 0%,
+    rgba(255,255,255,0.40) 38%,
+    rgba(255,255,255,0.08) 65%,
+    transparent 100%
+  );
+}
+
+/* ─── Bio inner layout ─── */
+.bioInner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-top: 80px;
+  padding-bottom: 96px;
+}
+
+/* Bio card wrapping photo + text */
+.bioCard {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 56px;
+  align-items: start;
+  padding: 48px 52px;
+}
+
+/* ─── Headshot column ─── */
+.photoCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.headshot {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─── Text column ─── */
+.textCol {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lead {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+.body {
+  font-size: 0.975rem;
+  color: var(--ink-3);
+  line-height: 1.82;
+  font-weight: 400;
+}
+
+.body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.link {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+.link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* ─── Photos section ─── */
+.photosSection {
+  padding: 72px 0 96px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.photosInner {}
+
+.sectionLabel {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--ink-5);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* 6 squares in one row */
+.photoStrip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+.photoSlot {
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.photoSlot:hover {
+  border-color: var(--accent);
+  transform: scale(1.02);
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+  .bioCard {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 36px 32px;
+  }
+  .photoCol {
+    align-items: flex-start;
+  }
+  .headshot {
+    width: 140px;
+    aspect-ratio: 1 / 1;
+  }
+  .photoStrip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .bioSection {
+    min-height: auto;
+    padding-top: var(--nav-h);
+  }
+  .bioInner {
+    padding-top: 48px;
+    padding-bottom: 64px;
+  }
+  .bioCard {
+    padding: 28px 24px;
+  }
+  .photoStrip {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+}

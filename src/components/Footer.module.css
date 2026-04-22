@@ -1,0 +1,43 @@
+.footer {
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+  background: var(--white);
+}
+
+.inner {}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--ink-5);
+
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+}
+
+.link {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--ink-5);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.link:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .bottom {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+}
